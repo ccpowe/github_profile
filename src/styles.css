@@ -1,24 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
-
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
 body {
   @apply m-0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: var(--font-body), 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
   font-family:
-    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+    var(--font-mono), Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
 :root {
+  --font-display: 'Space Grotesk';
+  --font-body: 'Space Grotesk';
+  --font-mono: 'JetBrains Mono';
+  --font-signature: 'Great Vibes';
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -134,5 +136,62 @@ code {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), var(--font-body), sans-serif;
+  }
+  .font-mono {
+    font-family: var(--font-mono), 'Courier New', monospace;
+  }
+  .font-signature {
+    font-family: var(--font-signature), 'Times New Roman', serif;
+  }
+  .bg-dot-matrix {
+    background-image: radial-gradient(
+      rgba(18, 18, 18, 0.14) 0.6px,
+      transparent 0.6px
+    );
+    background-size: 16px 16px;
+  }
+  .bg-soft-spotlight {
+    background-image: radial-gradient(
+        600px 600px at 20% -10%,
+        rgba(136, 159, 139, 0.35),
+        transparent 60%
+      ),
+      radial-gradient(
+        520px 520px at 90% 10%,
+        rgba(245, 204, 139, 0.4),
+        transparent 65%
+      ),
+      linear-gradient(180deg, #f6f4ef 0%, #f0efea 60%, #eceae4 100%);
+  }
+  .card-shadow {
+    box-shadow:
+      0 24px 60px rgba(23, 23, 23, 0.12),
+      0 8px 24px rgba(23, 23, 23, 0.08);
+  }
+  .animate-rise {
+    animation: rise 0.7s ease both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
   }
 }
